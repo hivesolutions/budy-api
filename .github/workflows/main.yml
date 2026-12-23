@@ -3,25 +3,82 @@ on: [push]
 jobs:
   build:
     name: Build
+    timeout-minutes: 10
     strategy:
       matrix:
-        python-version: [2.7, 3.5, 3.6, 3.7, 3.8, 3.9, rc]
+        python-version: [
+          2.7,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15",
+          latest
+        ]
     runs-on: ubuntu-latest
     container: python:${{ matrix.python-version }}
+
     steps:
-      - uses: actions/checkout@v1
-      - run: python --version
-      - run: pip install -r requirements.txt
-      - run: python setup.py test
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Show Python version
+        run: python --version
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check formatting
+        if: matrix.python-version == '3.15'
+        run: |
+          pip install black
+          black . --check
+
+      - name: Run tests
+        run: |
+          pip install pytest
+          pytest
+
+      - name: Run setup tests
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
+        run: python setup.py test
+
   build-pypy:
     name: Build PyPy
+    timeout-minutes: 10
     strategy:
       matrix:
-        python-version: [2.7, 3.6]
+        python-version: [2.7, 3.6, 3.9, "3.10"]
     runs-on: ubuntu-latest
     container: pypy:${{ matrix.python-version }}
+
     steps:
-      - uses: actions/checkout@v1
-      - run: pypy --version
-      - run: pip install -r requirements.txt
-      - run: pypy setup.py test
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Show PyPy version
+        run: pypy --version
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check formatting
+        if: matrix.python-version == '3.15'
+        run: |
+          pip install black
+          black . --check
+
+      - name: Run tests
+        run: |
+          pip install pytest
+          pytest
+
+      - name: Run setup tests
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
+        run: pypy setup.py test

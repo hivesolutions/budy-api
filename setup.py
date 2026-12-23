@@ -33,7 +33,7 @@ import setuptools
 
 setuptools.setup(
     name="budy-api",
-    version="0.5.0",
+    version="0.7.0",
     author="Hive Solutions Lda.",
     author_email="development@hive.pt",
     description="Budy API Client",
@@ -61,6 +61,14 @@ setuptools.setup(
         "Programming Language :: Python :: 3.5",
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
     ],
     long_description=open(os.path.join(os.path.dirname(__file__), "README.md"), "rb")
     .read()
