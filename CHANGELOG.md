@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Titles in the steps of the CI workflows
 * Python release candidate dropped from the CI, as its image is frozen at 3.10.0rc2
+* Python 3.15 in the continuous integration pipeline
+* Releases built on Python 3.15
+* Line endings of the files normalized to LF
 
 ### Fixed
 
